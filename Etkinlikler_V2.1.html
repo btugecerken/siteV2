@@ -1,0 +1,493 @@
+<!DOCTYPE html><html class="light" lang="tr" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Geçerken Topluluğu | Etkinlikler</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Literata:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#dadad8",
+                      "surface-container": "#efeeec",
+                      "on-surface": "#1a1c1b",
+                      "secondary": "#4e6537",
+                      "tertiary-container": "#842126",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#f1f1ef",
+                      "background": "#faf9f7",
+                      "surface-variant": "#e3e2e0",
+                      "secondary-fixed": "#d0ecb1",
+                      "on-primary-fixed": "#001355",
+                      "on-secondary-container": "#546b3c",
+                      "primary-container": "#2d408e",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#2d408e",
+                      "nature-green": "#76945E",
+                      "primary": "#122877",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#374d22",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#e9e8e6",
+                      "surface-container-highest": "#e3e2e0",
+                      "on-surface-variant": "#454651",
+                      "on-secondary-fixed": "#0e2000",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#4759a8",
+                      "tertiary-fixed": "#ffdad8",
+                      "surface": "#faf9f7",
+                      "outline": "#757682",
+                      "on-tertiary-fixed": "#410006",
+                      "sociology-blue": "#4A6FA5",
+                      "inverse-surface": "#2f3130",
+                      "on-primary-container": "#a0b0ff",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#d0ecb1",
+                      "tertiary": "#640712",
+                      "inverse-primary": "#b8c3ff",
+                      "surface-bright": "#faf9f7",
+                      "primary-fixed-dim": "#b8c3ff",
+                      "primary-fixed": "#dde1ff",
+                      "surface-muted": "#E2E4E9",
+                      "outline-variant": "#c5c5d3",
+                      "surface-container-lowest": "#ffffff",
+                      "spiritual-gold": "#C5A059",
+                      "on-tertiary-container": "#ff9795",
+                      "tertiary-fixed-dim": "#ffb3b0",
+                      "surface-container-low": "#f4f3f1",
+                      "on-background": "#1a1c1b",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#b4cf97",
+                      "on-tertiary-fixed-variant": "#852226"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "gutter": "24px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "title-md": ["Plus Jakarta Sans"],
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "display-lg": ["Literata"],
+                      "headline-lg-mobile": ["Literata"],
+                      "headline-lg": ["Literata"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .backdrop-blur-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .event-card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .date-badge {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg overflow-x-hidden">
+<!-- TopAppBar -->
+
+<main class="pt-28 pb-32 px-margin-mobile">
+<!-- Hero Section -->
+<section class="mb-stack-lg animate-in fade-in slide-in-from-bottom duration-700">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-stack-sm leading-tight">
+                Geçmiş Programlar ve Yaklaşan Etkinlikler
+            </h1>
+<p class="text-on-surface-variant font-body-lg">
+                Yaptığımız etkinlikleri inceleyin ve gelecek etkinliklerden haberdar olun.
+            </p>
+</section>
+<!-- Events List -->
+<div class="flex flex-col gap-gutter">
+<!-- Event Card 1 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="Milli Ağaçlandırma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0ujYmkN8ISApDvFMaK7YpNsqU-WFMVBO-XIdLKam6BnanWqj5b58lgCHCIPYa20M3cVsnsda3Zd0hT1mU35RvVq0LVs_71AMbex79nXWzQQetshzOrBDIwzeDCpDQAloqIHQFQqveXq2Vc9-D_FTzAn2Q5xelOzWnAcwY_2bdd-tDNDQ2NG8Z5OEKJ1aCZ9GzamxzVRRkZL9M85YpUsISl8EbpaQKWX9VAVno5J8DhcH3d6h3MMI3Urm_Kk">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">11</div>
+<div class="text-[10px] mt-1">KAS</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-nature-green text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">DOĞA</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">11 Kasım Milli Ağaçlandırma Günü</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">Kestel Belediyesi Gençlik Ormanı</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Doğaya olan sorumluluğumuzu hatırlayarak, gelecek nesillere daha yeşil bir dünya bırakmak için fidanlarımızı toprakla buluşturduk.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 2 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="İkindi Buluşmaları" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCviXejoewr3gO8T4cfMA7jepId0AzPt7iJMVVQF0i3DgsCVOc6T2wewZPsJZlrLhe7h1NSiQC3V3Vpib4cvnk3nj8JoAhX8Wg7JuB5dHMiqhNtNLBMr0Q3Ji79aFAsuSUiL4IhJ7yhU1lAHc14NuXqINVkGStL1a_5nSgYx34DudjmBo2rLmySlnD9q-0zwf6duOdi6Vasc43LpQf1PmZRJiMA69JE9B25ouib4_081TEUHo_b2wQUOt5cQ0i8mmXjnP1C2c-z63sTiA">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">16</div>
+<div class="text-[10px] mt-1">KAS</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-spiritual-gold text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">MANEVİ</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">İkindi Buluşmaları</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">Yeşil Camii</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Prof. Dr. Mustafa Kara hocamızı misafir ettiğimiz Bursa’nın tarih ve kültür mirasına dair çok kıymetli bir söyleşi.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 3 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="Tanışma Etkinliği" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uhWWmHyv_Wtpx37Qq-WAx0qaXSv_bQhtqKFEXYQ-5ZnCld5-wNzc282_w2vU5ZQrD9Ca6C4YJMUlTEt5q9Mcm53OjljA7bf1TOtTAZEEUBEJOoQfSZfKuvovSQOLy7HPIOYZ1G_f6YmT_6pzLHinFduVD9UD5z1j-7mtLBmJbCpjh7Vt60zbiN0lFKTpJ9D4vyswYzViKCSlQbkuQxNSWjvcr2wyMx23lcSG_TnrU_TFdSxUapw-jBfdGM">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">07</div>
+<div class="text-[10px] mt-1">ARA</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-sociology-blue text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">SOSYAL</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">Tanışma Etkinliği</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">BTÜ Topluluk Odası</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Topluluk üyelerimizle bir araya gelip Kahoot! yarışması ile eğlendiğimiz, dayanışmayı güçlendirdiğimiz bir gün.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 4 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="1. Hasbihal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0ujw905-HHDjcPEcNVuPYun-7CQizd3EvRDGueSn7h0a7t5N3avNFKNaYC7EUKK2RdDF-rqfyDSlMVoMfIC5mgdO7417WSxXuzTd1h2u0OnyWMjX5J56C3bfG2oiRVZk704n04rggOL9iZmRLzx04emTD6zjAJVEp8sGY5_V02eFsvKWW3NCNF6ESGvJ31cEILpP9uuTTSdEDVDeYXe_am0fpQaPoIxOHxRLmpBJW0311XU3-oCBkCLPQe8">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">11</div>
+<div class="text-[10px] mt-1">ARA</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-spiritual-gold text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">MANEVİ</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">1. Hasbihal: Din ve Aile</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">B Blok Yeşil Salon</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Prof. Dr. Abdurrahman Kurt hocamızın teşrifleriyle "Din ve Aile" konusunu derinlemesine ele aldığımız programımız.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 5 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="2. Hasbihal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uh-LKdw8ojhjvCtmNSg9pwuM9DHNgI0cwhHRa7R9QyyAkJnpj30dyIcWbIwPkoGvrOEAbzDpt-EKlpy9JohsWv_HL4hKc_ySeiwuGtc09SP95wl27J_YL3efdRY6bYQMNfBbGfiH1i5q1v5xPsE6oYxVMhCbR1WnGl7krk4gAJbrTo-S4N0RhJuI6n7lkWN34CLIt2k6QecD5y2v-joVWVL-MS6F0WtTJ5OgrfX1_wUT0Sl-OgtHxknOdA">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">18</div>
+<div class="text-[10px] mt-1">ARA</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-spiritual-gold text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">MANEVİ</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">2. Hasbihal: Din ve Aile</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">B Blok 1. Kat Sosyal Alan</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Doç. Dr. Adem Levent hocamızın "Aile Kurumuna İktisadi Bakış" konulu derinlikli ve ufuk açıcı söyleşisi.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 6 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="3. Hasbihal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBayeJxW4sdfeWAoIdsVZbuf6q7yRy9yCkKVA6byt7CruEyYMF_LZCm9v617fKrP2-N79gAYD53BbSoGNgfQAZfU3BKALR5XSigS1trg3R-FA89CXcpz41ii1xW9y6Pr_GtxQXSNHLC8YFdrg0sYihHgqJg8tTQPcwW1BqXlQWtlHv9T0qhcE2uMJFSeHPnSVjoyXg99r4jvKH2VsAHx4-NiwPATRnYHBtKpQzvyEJjaVoxSKM64M_xE0L9SHPfhGOTxohtBaicmB1jCw">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">25</div>
+<div class="text-[10px] mt-1">ARA</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-spiritual-gold text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">MANEVİ</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">3. Hasbihal: Sosyolojik Bir Kurum Olarak Aile</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">B Blok 1. Kat Sosyal Alan</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Prof. Dr. Vejdi Bilgin ile aileyi toplumsal düzenin devamlılığını sağlayan en temel sosyolojik kurum olarak ele aldık.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 7 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">06</div>
+<div class="text-[10px] mt-1">MAR</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-spiritual-gold text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">MANEVİ</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">İftar Sofrası Buluşması</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">Bursa Uludağ Üniversitesi</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Kardeşliğimizi pekiştirdiğimiz büyük bir iftar sofrasında bir araya gelerek Ramazan’ın bereketini paylaştık.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 8 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="Sosyoloji Konferansı" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0ujYmkN8ISApDvFMaK7YpNsqU-WFMVBO-XIdLKam6BnanWqj5b58lgCHCIPYa20M3cVsnsda3Zd0hT1mU35RvVq0LVs_71AMbex79nXWzQQetshzOrBDIwzeDCpDQAloqIHQFQqveXq2Vc9-D_FTzAn2Q5xelOzWnAcwY_2bdd-tDNDQ2NG8Z5OEKJ1aCZ9GzamxzVRRkZL9M85YpUsISl8EbpaQKWX9VAVno5J8DhcH3d6h3MMI3Urm_Kk">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">02</div>
+<div class="text-[10px] mt-1">NİS</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-sociology-blue text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">SOSYOLOJİ</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">Küreselleşme ve Çokkültürlülük</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">A Blok Beyaz Salon</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Prof. Dr. Celalettin Yanık’ın sunumuyla modern dünyanın en karmaşık meselelerini akademik perspektifle inceledik.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 9 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="Okur-Yazar Buluşması" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0ugL-PlvNVphXBsy16Fsi_T-13iUQZ8tYn0tnANvAZXECqP0TIXVbwKCYLKRLi8wKdAix-16frLR999ykenIip35gYV9JTOy5-DrYo2mwOqxeA8jzozJmrL8iL1iX0kEO4iWkxIC8R8CXbBiFvgS9yrxd4NpINsrOHbKXE8bLMyyBJyLfgnQNTVcKBtGJQi8UPcqLrESYdqPIgMFWNb3rgwAv8nrv-_4xqvUsHsozRXQ62rB9D5jeGteGbU">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">07</div>
+<div class="text-[10px] mt-1">NİS</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-tertiary text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">EDEBİYAT</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">Okur-Yazar Buluşmaları: İlham Veren Buluşmalar</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">Sinan Durmaz Konf. Salonu</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Prof. Dr. Soner Duman ile gençlerin ilim ve kültür yolculuğuna ışık tutan anlamlı bir buluşma gerçekleştirdik.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 10 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="Zulme Karşı Tek Vücut" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uhwXBGMJX2ySzlK2PO68cFgor7z6y_0Hggw2xnTFiQy3tR0qDWwCWrwqOYw8jylUzfaKgGQv3EmZ_10973dbHuotmZCqLxHRnDYOWn1UjxS4WKgPYNnseHqh5vvt1oXe6LzObkI25I_5ZbqgvzxuVHpPV35V0lSvwHzbWvW5p7UQqPIEVAjTOOSE3V4Yg2h0KwkVjJUMhHJEfZX7VLKNP2wdbBu9pFMVzdy5P4lLEVvK1JVO7HzY1GTQEY">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">07</div>
+<div class="text-[10px] mt-1">NİS</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-error text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">TOPLUMSAL DUYARLILIK</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">Zulme Karşı Tek Vücut!</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">Mimar Sinan Kampüsü</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Dünyanın karanlık köşelerinde yükselen feryatlara kulak tıkamayı reddediyoruz, her canın acısını kalbimizde hissediyoruz.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 11 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">15</div>
+<div class="text-[10px] mt-1">NİS</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-tertiary text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">EDEBİYAT</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">Okur-Yazar Buluşmaları: Tarihe İz Bırakan Kadınlardan Hayat Prensipleri</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">Sinan Durmaz Konf. Salonu</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Doç. Dr. Fatma Bayraktar Karahan ile tarihe iz bırakan öncü kadınların hayat prensiplerini konuştuk.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 12 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">13</div>
+<div class="text-[10px] mt-1">MAY</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-sociology-blue text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">SOSYAL</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">Köy Okulu Ziyareti</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">Harmancık İmam Hatip O.</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Geleceğimizin teminatı kardeşlerimizle etkinlikler yapıp, yüzlerindeki tebessüme ortak olduk.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+<!-- Event Card 13 -->
+<article class="bg-surface-container-lowest border border-surface-muted rounded-xl overflow-hidden event-card-shadow group">
+<div class="relative h-56">
+<img alt="Bir Şiir Bir Direniş" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7TfuYyikJw1DakLK6Nxm9UDEFPJ8ueb4xVoptjMU-SQRFlq-8rCRymDqep3frvByjA1NH71PIbl8oTCvtzw96Mia_g9FGJJhyEuuL9ZHwGcv9S6eP9kAaO7hy8CxccyNLVnYlv7WTBi9Iij-zXAfukQI9L_SqEt2Da_GhpT7LlXHCW7q__E2ArnBpYAjnRLWRcte7FCqkEM__RaxoBnLMo1YZzJSXC15-gU_XSI2EhdY7iAuEgdSvZRJOpl2GQgJHrOu41sI7moz1Fw">
+<div class="absolute top-0 left-4 bg-primary text-on-primary px-3 py-4 text-center font-label-caps date-badge z-10">
+<div class="text-xl leading-none">13</div>
+<div class="text-[10px] mt-1">MAY</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-tertiary text-on-primary px-3 py-1 rounded-full text-label-caps font-label-caps shadow-sm">EDEBİYAT</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col gap-stack-sm">
+<h3 class="font-title-md text-title-md text-primary leading-snug">"Bir Şiir Bir Direniş" Dinletisi</h3>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="">A Blok Yeşil Salon</span>
+</div>
+<p class="text-on-surface-variant line-clamp-2 text-sm mt-1">
+                        Yüreklerindeki direnişi mısralara döken yarışmacılarımıza ödüllerini takdim ettiğimiz anlamlı dinleti programımız.
+                    </p>
+<button class="mt-stack-md w-full bg-surface-container-high text-primary font-label-caps py-3 rounded-lg border border-primary/10 hover:bg-primary hover:text-on-primary transition-all active:scale-98">
+                        DETAYLAR
+                    </button>
+</div>
+</article>
+</div>
+<!-- Newsletter Section -->
+<section class="mt-stack-lg p-stack-lg bg-surface-container rounded-2xl border border-surface-muted text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-stack-sm">mail</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-stack-sm">Etkinliklerden Haberdar Olun</h2>
+<p class="text-on-surface-variant text-sm mb-stack-md">Yeni etkinlikler, atölyeler ve topluluk haberleri için e-bültenimize abone olun.</p>
+<div class="flex flex-col gap-3">
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="E-posta adresiniz" type="email">
+<button class="bg-primary text-on-primary font-label-caps py-3 rounded-lg hover:opacity-90 active:scale-98 transition-all">ABONE OL</button>
+</div>
+</section>
+</main>
+
+<script>
+        // Simple scale interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+
+
+</body></html>
